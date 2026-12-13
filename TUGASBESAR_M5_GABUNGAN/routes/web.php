@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Poli;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DokterController;
 use App\Http\Controllers\ObatController;
@@ -37,4 +38,8 @@ Route::middleware('cek.login')->group(function () {
 
     // Ruang Poliklinik (menampilkan data)
     Route::get('/poli-klinik', [PoliController::class, 'index'])->name('poli.index');
+});
+
+Route::get('/api/poli', function () {
+    return response()->json(Poli::all());
 });
