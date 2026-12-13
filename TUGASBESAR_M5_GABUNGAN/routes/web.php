@@ -43,3 +43,7 @@ Route::middleware('cek.login')->group(function () {
 Route::get('/api/poli', function () {
     return response()->json(Poli::all());
 });
+// ---------- API Endpoint ----------
+Route::get('/api/dokters', function () {
+    return response()->json(\App\Models\Dokter::all());
+});
