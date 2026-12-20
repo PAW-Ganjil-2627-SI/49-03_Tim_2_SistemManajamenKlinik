@@ -58,7 +58,7 @@ class PasienController extends Controller
         $pasien->update($data);
 
         return redirect()->route('pasien.index')
-            ->with('sukses', 'Data pasien berhasil diperbarui!');
+               ->with('sukses', 'Data pasien berhasil diperbarui!');
     }
 
     // [DELETE] Hapus data pasien

@@ -15,8 +15,8 @@ class UserSeeder extends Seeder
         );
 
         User::updateOrCreate(
-            ['email' => 'damijosua@gmail.com'],
-            ['name' => 'Petugas Klinik', 'password' => '@Damskuy123', 'role' => 'petugas']
+             ['email' => 'petugas@klinik.com'],
+             ['name' => 'Petugas Klinik', 'password' => 'DemoPetugas#Klinik5', 'role' => 'petugas']
         );
     }
 }

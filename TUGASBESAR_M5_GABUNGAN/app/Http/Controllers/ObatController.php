@@ -25,13 +25,13 @@ class ObatController extends Controller
         return view('obat.index', compact('obat'));
     }
 
-    // [CREATE] Tampilkan form tambah (admin)
+    // [CREATE] menampilkan form tambah (admin)
     public function create()
     {
         return view('obat.form', ['obat' => new Obat()]);
     }
 
-    // [CREATE] Simpan data baru (admin)
+    // [CREATE] menyimpan data baru yang dibuat (admin)
     public function store(Request $request)
     {
         Obat::create($request->validate($this->rules()));
@@ -40,13 +40,13 @@ class ObatController extends Controller
             ->with('sukses', 'Data obat berhasil ditambahkan!');
     }
 
-    // [UPDATE] Tampilkan form edit (admin)
+    // [UPDATE] menampilkan form edit (admin)
     public function edit(Obat $obat)
     {
         return view('obat.form', compact('obat'));
     }
 
-    // [UPDATE] Simpan perubahan (admin)
+    // [UPDATE]menyimpan perubahan (admin)
     public function update(Request $request, Obat $obat)
     {
         $obat->update($request->validate($this->rules()));
@@ -55,7 +55,7 @@ class ObatController extends Controller
             ->with('sukses', 'Data obat berhasil diperbarui!');
     }
 
-    // [DELETE] Hapus data (admin)
+    // [DELETE] menghapus data (admin)
     public function destroy(Obat $obat)
     {
         $obat->delete();

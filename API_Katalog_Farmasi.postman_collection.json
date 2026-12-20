@@ -1,0 +1,343 @@
+{
+  "info": {
+    "name": "API Katalog Farmasi - Klinik Rawat Jalan",
+    "description": "Pengujian API modul Obat. Jalankan php artisan serve dan nyalakan MySQL sebelum mengirim request. Urutan yang disarankan: 1 sampai 8 (request 4 harus dijalankan sebelum 5 dan 6).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "obat_id",
+      "value": "1"
+    },
+    {
+      "key": "obat_baru_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Daftar Obat (GET)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"success = true\", function () { pm.expect(pm.response.json().success).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/obat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Cari Obat (GET ?search=para)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/obat?search=para",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "para"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Detail Obat (GET /api/obat/{id})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Data obat ada\", function () { pm.expect(pm.response.json().data).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/obat/{{obat_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat",
+            "{{obat_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Tambah Obat (POST)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201 Created\", function () { pm.response.to.have.status(201); });",
+              "var j = pm.response.json();",
+              "if (j.data && j.data.id) { pm.collectionVariables.set(\"obat_baru_id\", j.data.id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_obat\": \"Ibuprofen 400mg\",\n  \"kategori\": \"Analgesik & Antipiretik\",\n  \"sediaan\": \"Tablet\",\n  \"pabrikan\": \"Kimia Farma\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/obat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Ubah Obat (PUT) - obat yang baru ditambahkan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"success = true\", function () { pm.expect(pm.response.json().success).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pabrikan\": \"Kalbe Farma\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/obat/{{obat_baru_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat",
+            "{{obat_baru_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Hapus Obat (DELETE) - obat yang baru ditambahkan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200 OK\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"success = true\", function () { pm.expect(pm.response.json().success).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/obat/{{obat_baru_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat",
+            "{{obat_baru_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Uji Validasi Gagal (POST body kosong)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 422 Unprocessable\", function () { pm.response.to.have.status(422); });",
+              "pm.test(\"success = false\", function () { pm.expect(pm.response.json().success).to.eql(false); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/obat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Uji Obat Tidak Ditemukan (GET id 99999)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404 Not Found\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/obat/99999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "obat",
+            "99999"
+          ]
+        }
+      }
+    }
+  ]
+}
