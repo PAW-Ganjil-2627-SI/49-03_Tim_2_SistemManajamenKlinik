@@ -8,4 +8,6 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::apiResource('obat', ObatApiController::class)->names('api.obat');
+Route::apiResource('obat', ObatApiController::class)
+    ->only(['index', 'show'])
+    ->names('api.obat'); 

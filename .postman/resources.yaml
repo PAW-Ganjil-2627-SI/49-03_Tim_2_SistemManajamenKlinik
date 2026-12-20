@@ -2,6 +2,12 @@
 workspace:
   id: fa99e179-7d42-41c9-80b9-7151c0e1dd05
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/API Katalog Farmasi - Klinik Rawat Jalan: d54b9d59-6acf-460a-bbbe-9b9d46d455ea
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:
