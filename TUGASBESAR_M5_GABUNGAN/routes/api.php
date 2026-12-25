@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\PoliApiController;
 use App\Http\Controllers\Api\ObatApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -21,3 +22,16 @@ Route::middleware(['auth:sanctum', 'role:admin', CheckAbilities::class.':pasien'
             ->where(['pasien' => '[0-9]+'])
             ->names('api.pasien');
     });
+
+// API Ruang Poliklinik hanya untuk admin dengan izin poli.
+Route::middleware([
+    'auth:sanctum',
+    'role:admin',
+    CheckAbilities::class.':poli'
+])->group(function () {
+
+    Route::apiResource('poli', PoliApiController::class)
+        ->where(['poli' => '[0-9]+'])
+        ->names('api.poli');
+
+});

@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\Poli;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DokterController;
 use App\Http\Controllers\ObatController;
@@ -43,9 +42,7 @@ Route::middleware('cek.login')->group(function () {
         Route::view('/obat-api', 'obat.api');
 });
 
-Route::get('/api/poli', function () {
-    return response()->json(Poli::all());
-});
+
 
 // ---------- API Endpoint ----------
 Route::get('/api/dokters', function () {
