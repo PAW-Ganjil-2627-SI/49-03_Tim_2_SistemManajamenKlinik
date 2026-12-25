@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pasien/{{id_uji_klinik}}
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "kontak_darurat": "0000000001"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Kontak berubah dan domisili tetap", function () {
+        const d = pm.response.json().data;
+        pm.expect(d.kontak_darurat).to.eql("0000000001");
+        pm.expect(d.domisili).to.eql("Bogor");
+      });
+    language: text/javascript
+order: 8000

@@ -1,0 +1,8 @@
+name: KlinikLokal
+values:
+  - key: token_pasien
+    secret: true
+  - key: rm_uji_klinik
+    secret: true
+  - key: id_uji_klinik
+    secret: true

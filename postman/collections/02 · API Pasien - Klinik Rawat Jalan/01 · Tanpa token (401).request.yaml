@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pasien
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 401", function () { pm.response.to.have.status(401); });
+    language: text/javascript
+order: 1000

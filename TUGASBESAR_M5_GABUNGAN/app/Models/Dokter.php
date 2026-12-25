@@ -9,9 +9,12 @@ class Dokter extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'nama_dokter',
-        'spesialisasi',
-        'no_telepon',
-    ];
+   protected $fillable = [
+    'nama_dokter',
+    'no_sip',
+    'spesialisasi',
+    'no_telepon',
+];
+
+protected $hidden = ['no_sip'];
 }

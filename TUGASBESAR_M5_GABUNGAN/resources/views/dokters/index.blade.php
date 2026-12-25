@@ -29,6 +29,7 @@
             <tr>
                 <th>No</th>
                 <th>Nama Dokter</th>
+                <th>Nomor SIP</th>
                 <th>Spesialisasi</th>
                 <th>No. Telepon</th>
                 @if (Auth::user()->role === 'admin')
@@ -39,10 +40,11 @@
         <tbody>
             @forelse ($dokters as $dokter)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $dokter->nama_dokter }}</td>
-                    <td>{{ $dokter->spesialisasi }}</td>
-                    <td>{{ $dokter->no_telepon }}</td>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $dokter->nama_dokter }}</td>
+                <td>{{ $dokter->no_sip ?? 'Belum diisi' }}</td>
+                <td>{{ $dokter->spesialisasi }}</td>
+                <td>{{ $dokter->no_telepon }}</td>
                     @if (Auth::user()->role === 'admin')
                         <td>
                             <a href="{{ route('dokters.edit', $dokter) }}" class="btn-edit">Edit</a>
@@ -57,7 +59,10 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="{{ Auth::user()->role === 'admin' ? 5 : 4 }}" style="text-align: center;">Belum ada data dokter.</td>
+                    <td colspan="{{ Auth::user()->role === 'admin' ? 6 : 5 }}"
+                    style="text-align: center;">
+                    Belum ada data dokter.
+                    </td>
                 </tr>
             @endforelse
         </tbody>

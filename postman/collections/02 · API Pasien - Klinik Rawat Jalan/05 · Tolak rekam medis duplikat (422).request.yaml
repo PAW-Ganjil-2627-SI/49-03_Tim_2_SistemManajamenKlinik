@@ -1,0 +1,22 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pasien
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "rekam_medis": "{{rm_uji_klinik}}",
+      "nama_pasien": "Pasien Uji Lokal",
+      "domisili": "Bandung",
+      "kontak_darurat": "0000000000"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 422", function () { pm.response.to.have.status(422); });
+      pm.test("Validasi rekam medis", function () { pm.expect(pm.response.json().errors).to.have.property("rekam_medis"); });
+    language: text/javascript
+order: 5000

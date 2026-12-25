@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pasien?search={{rm_uji_klinik}}&per_page=5&page=1
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  search: "{{rm_uji_klinik}}"
+  per_page: "5"
+  page: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+      pm.test("Satu hasil sesuai ID", function () {
+        const p = pm.response.json().data;
+        pm.expect(p.total).to.eql(1);
+        pm.expect(String(p.data[0].id)).to.eql(pm.variables.get("id_uji_klinik"));
+      });
+    language: text/javascript
+order: 3000

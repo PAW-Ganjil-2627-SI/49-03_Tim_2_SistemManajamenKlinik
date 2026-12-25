@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Dokter;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class DokterController extends Controller
 {
@@ -18,19 +19,39 @@ class DokterController extends Controller
         return view('dokters.form');
     }
 
-    public function store(Request $request)
-    {
-        $request->validate([
-            'nama_dokter'  => 'required',
-            'spesialisasi' => 'required',
-            'no_telepon'   => 'nullable',
-        ]);
+private function validasiDokter(
+    Request $request,
+    ?Dokter $dokter = null
+): array
+{
+    return $request->validate([
+        'nama_dokter' => 'required',
 
-        Dokter::create($request->only(['nama_dokter', 'spesialisasi', 'no_telepon']));
+        'no_sip' => [
+            'required',
+            'string',
+            'max:100',
+            Rule::unique('dokters', 'no_sip')->ignore($dokter),
+        ],
 
-        return redirect()->route('dokters.index')
-            ->with('sukses', 'Data dokter berhasil ditambahkan!');
-    }
+        'spesialisasi' => 'required',
+        'no_telepon'   => 'nullable',
+
+    ], [
+        'no_sip.required' => 'Nomor SIP wajib diisi.',
+        'no_sip.string'   => 'Nomor SIP harus berupa teks.',
+        'no_sip.max'      => 'Nomor SIP maksimal 100 karakter.',
+        'no_sip.unique'   => 'Nomor SIP sudah digunakan dokter lain.',
+    ]);
+}
+
+public function store(Request $request)
+{
+    Dokter::create($this->validasiDokter($request));
+
+    return redirect()->route('dokters.index')
+        ->with('sukses', 'Data dokter berhasil ditambahkan!');
+}
 
     public function edit(Dokter $dokter)
     {
@@ -39,15 +60,11 @@ class DokterController extends Controller
 
     public function update(Request $request, Dokter $dokter)
     {
-        $request->validate([
-            'nama_dokter'  => 'required',
-            'spesialisasi' => 'required',
-            'no_telepon'   => 'nullable',
-        ]);
+        $dokter->update(
+            $this->validasiDokter($request, $dokter)
+        );
 
-        $dokter->update($request->only(['nama_dokter', 'spesialisasi', 'no_telepon']));
-
-        return redirect()->route('dokters.index')
+         return redirect()->route('dokters.index')
             ->with('sukses', 'Data dokter berhasil diperbarui!');
     }
 

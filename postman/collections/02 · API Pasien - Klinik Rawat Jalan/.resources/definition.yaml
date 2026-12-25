@@ -1,0 +1,9 @@
+$kind: collection
+name: 02 · API Pasien | Klinik Rawat Jalan
+description: Jalankan dengan Collection Runner, satu iterasi sesuai urutan. Gunakan database latihan. Isi token_pasien di environment lokal. ID hanya berlaku selama run dan berasal dari POST data fiktif.
+auth:
+  - id: fb0952b1-125f-472b-9687-1e42a68d2084
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token_pasien}}"

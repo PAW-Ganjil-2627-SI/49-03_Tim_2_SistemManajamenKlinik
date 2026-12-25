@@ -21,8 +21,21 @@
             @method('PUT')
         @endif
 
-        <label for="nama_dokter">Nama Dokter:</label><br>
-        <input type="text" id="nama_dokter" name="nama_dokter" value="{{ old('nama_dokter', $dokter->nama_dokter ?? '') }}" required><br><br>
+       <label for="nama_dokter">Nama Dokter:</label><br>
+       <input type="text"
+              id="nama_dokter"
+              name="nama_dokter"
+              value="{{ old('nama_dokter', $dokter->nama_dokter ?? '') }}"
+              required><br><br>
+
+            <label for="no_sip">Nomor SIP (Surat Izin Praktik):</label><br>
+        <input type="text"
+               id="no_sip"
+               name="no_sip"
+               maxlength="100"
+               value="{{ old('no_sip', $dokter->no_sip ?? '') }}"
+               placeholder="Contoh: 001/SIP/2026"
+               required><br><br>
 
         <label for="spesialisasi">Spesialisasi:</label><br>
         <input type="text" id="spesialisasi" name="spesialisasi" value="{{ old('spesialisasi', $dokter->spesialisasi ?? '') }}" required><br><br>

@@ -1,0 +1,33 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/pasien
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "rekam_medis": "{{rm_uji_klinik}}",
+      "nama_pasien": "Pasien Uji Lokal",
+      "domisili": "Bandung",
+      "kontak_darurat": "0000000000"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.variables.set("id_uji_klinik", "BELUM_ADA");
+      pm.variables.set("rm_uji_klinik", "UJI-" + pm.variables.replaceIn("{{$guid}}"));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", function () { pm.response.to.have.status(201); });
+      pm.test("Simpan hanya ID hasil pembuatan", function () {
+        pm.response.to.have.status(201);
+        const d = pm.response.json().data;
+        pm.expect(d.rekam_medis).to.eql(pm.variables.get("rm_uji_klinik"));
+        pm.expect(d.id).to.be.a("number").above(0);
+        pm.variables.set("id_uji_klinik", String(d.id));
+      });
+    language: text/javascript
+order: 2000
