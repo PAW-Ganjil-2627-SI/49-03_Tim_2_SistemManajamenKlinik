@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ObatApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\PasienApiController;
+use App\Http\Controllers\DokterApiController;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
 
 Route::get('/user', function (Request $request) {
@@ -35,3 +36,6 @@ Route::middleware([
         ->names('api.poli');
 
 });
+// API Dokter
+Route::apiResource('dokters', DokterApiController::class)
+    ->names('api.dokters');
