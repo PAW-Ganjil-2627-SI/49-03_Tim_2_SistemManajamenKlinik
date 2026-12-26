@@ -1,12 +1,13 @@
 $kind: http-request
-url: "{{base_url}}/api/obat/{{obat_baru_id}}"
-method: DELETE
+name: 3. Detail Obat (GET by id)
+url: "{{base_url}}/api/obat/{{obat_id}}"
+method: GET
 headers:
   Accept: application/json
 scripts:
   - type: afterResponse
     code: |-
       pm.test("Status 200 OK", function () { pm.response.to.have.status(200); });
-      pm.test("success = true", function () { pm.expect(pm.response.json().success).to.eql(true); });
+      pm.test("Data obat ada", function () { pm.expect(pm.response.json().data).to.be.an("object"); });
     language: text/javascript
-order: 6000
+order: 3000

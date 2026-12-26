@@ -1,16 +1,13 @@
 $kind: http-request
-url: "{{base_url}}/api/obat"
-method: POST
+name: 4. Uji Obat Tidak Ditemukan (GET id 99999)
+url: "{{base_url}}/api/obat/99999"
+method: GET
 headers:
   Accept: application/json
-  Content-Type: application/json
-body:
-  type: json
-  content: "{}"
 scripts:
   - type: afterResponse
     code: |-
-      pm.test("Status 422 Unprocessable", function () { pm.response.to.have.status(422); });
+      pm.test("Status 404 Not Found", function () { pm.response.to.have.status(404); });
       pm.test("success = false", function () { pm.expect(pm.response.json().success).to.eql(false); });
     language: text/javascript
-order: 7000
+order: 4000
