@@ -44,7 +44,3 @@ Route::middleware('cek.login')->group(function () {
 
 
 
-// ---------- API Endpoint ----------
-Route::get('/api/dokters', function () {
-    return response()->json(\App\Models\Dokter::all());
-});
