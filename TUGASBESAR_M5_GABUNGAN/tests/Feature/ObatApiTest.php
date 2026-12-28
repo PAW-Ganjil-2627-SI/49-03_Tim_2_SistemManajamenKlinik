@@ -9,11 +9,13 @@ use Tests\TestCase;
 class ObatApiTest extends TestCase
 {
     use RefreshDatabase;
-
     public function test_obat_can_be_listed_searched_and_viewed(): void
     {
+        $user = \App\Models\User::factory()->create(['role' => 'petugas']);
+
+        \Laravel\Sanctum\Sanctum::actingAs($user, ['obat']);
         $obat = Obat::create([
-            'nama_obat' => 'Paracetamol 500mg',
+            'nama_obat' => 'Paracetamol 500smg',
             'kategori' => 'Analgesik',
             'sediaan' => 'Tablet',
             'pabrikan' => 'Kimia Farma',
