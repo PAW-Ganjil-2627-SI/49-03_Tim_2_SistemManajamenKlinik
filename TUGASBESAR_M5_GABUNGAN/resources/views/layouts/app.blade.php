@@ -22,7 +22,9 @@
     <div class="nav">
         <ul>
             <li><a href="{{ route('beranda') }}">Beranda</a></li>
-            <li><a href="{{ route('pasien.index') }}">Manajemen Pasien</a></li>
+            @if (Auth::user()?->role === 'admin')
+                <li><a href="{{ route('pasien.index') }}">Manajemen Pasien</a></li>
+            @endif
             <li><a href="{{ route('dokters.index') }}">Data Dokter</a></li>
             <li><a href="{{ route('obat.index') }}">Katalog Farmasi</a></li>
             <li><a href="{{ route('poli.index') }}">Ruang Poliklinik</a></li>
@@ -42,6 +44,10 @@
         </ul>
     </div>
 
+    @if (session('relasi_gagal'))
+        <p role="alert">{{ session('relasi_gagal') }}</p>
+    @endif
+    
     @yield('content')
 
 </body>
