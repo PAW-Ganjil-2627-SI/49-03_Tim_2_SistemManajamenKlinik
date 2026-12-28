@@ -15,7 +15,7 @@ class ObatApiTest extends TestCase
 
         \Laravel\Sanctum\Sanctum::actingAs($user, ['obat']);
         $obat = Obat::create([
-            'nama_obat' => 'Paracetamol 500smg',
+            'nama_obat' => 'Paracetamol 500mg',
             'kategori' => 'Analgesik',
             'sediaan' => 'Tablet',
             'pabrikan' => 'Kimia Farma',
