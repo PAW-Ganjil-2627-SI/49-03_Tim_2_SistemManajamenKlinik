@@ -1,4 +1,5 @@
 $kind: http-request
+name: 1. Daftar Obat (GET /api/obat)
 url: "{{base_url}}/api/obat"
 method: GET
 headers:
@@ -8,5 +9,8 @@ scripts:
     code: |-
       pm.test("Status 200 OK", function () { pm.response.to.have.status(200); });
       pm.test("success = true", function () { pm.expect(pm.response.json().success).to.eql(true); });
+      const obat = pm.response.json().data.data;
+      pm.test("Daftar obat berupa array", function () { pm.expect(obat).to.be.an("array"); });
+      if (obat.length > 0) { pm.collectionVariables.set("obat_id", String(obat[0].id)); }
     language: text/javascript
 order: 1000

@@ -9,5 +9,8 @@ queryParams:
 scripts:
   - type: afterResponse
     code: pm.test("Status 200 OK", function () { pm.response.to.have.status(200); });
+    pm.test("Daftar hasil berupa array", function () {
+      pm.expect(pm.response.json().data.data).to.be.an("array");
+    });
     language: text/javascript
 order: 2000

@@ -1,6 +1,5 @@
 $kind: collection
-description: "Pengujian API modul Obat. Jalankan php artisan serve dan nyalakan MySQL sebelum mengirim request. Urutan yang disarankan: 1 sampai 8 (request 4 harus dijalankan sebelum 5 dan 6)."
+description: "Pengujian API baca katalog Obat. Jalankan php artisan serve dan pastikan data obat tersedia di database. Urutan yang disarankan: 1 sampai 4."
 variables:
   base_url: http://127.0.0.1:8000
   obat_id: "1"
-  obat_baru_id: ""
