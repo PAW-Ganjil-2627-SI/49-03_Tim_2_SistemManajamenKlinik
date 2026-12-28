@@ -1,0 +1,16 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/dokters
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_pasien}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 403", () => pm.response.to.have.status(403));
+      pm.test("Respons JSON", () => { pm.response.json(); });
+    language: text/javascript
+order: 6000

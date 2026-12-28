@@ -99,7 +99,7 @@
             }
 
             try {
-                const res = await fetch('/api/obat?' + params.toString(), {
+                const res = await fetch('/obat-api/data?' + params.toString(), {
                     headers: { 'Accept': 'application/json' }
                 });
 

@@ -39,12 +39,14 @@ Route::middleware('cek.login')->group(function () {
     Route::get('/poli-klinik', [PoliController::class, 'index'])->name('poli.index');
 
 
-        Route::view('/obat-api', 'obat.api');
+        // Routing data katalog farmasi
+    Route::get('/obat-api/data', [
+        \App\Http\Controllers\Api\ObatApiController::class, 'index'
+    ])->middleware('role:admin,petugas')->name('katalog.data');
+
+// Halaman katalog farmasi
+    Route::view('/obat-api', 'obat.api');
 });
 
 
 
-// ---------- API Endpoint ----------
-Route::get('/api/dokters', function () {
-    return response()->json(\App\Models\Dokter::all());
-});

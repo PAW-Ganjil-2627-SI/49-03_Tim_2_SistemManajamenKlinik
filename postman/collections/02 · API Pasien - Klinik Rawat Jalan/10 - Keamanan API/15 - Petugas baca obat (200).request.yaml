@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/obat
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_obat_petugas}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("Respons JSON", () => { pm.response.json(); });
+      pm.test("Data tersedia", () => pm.expect(pm.response.json()).to.have.property("data"));
+    language: text/javascript
+order: 13551
